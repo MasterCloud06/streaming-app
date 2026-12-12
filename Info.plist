@@ -7,5 +7,15 @@
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
+	<!-- Conexión con el backend: mientras esté en la laptop se usa http dentro
+	     de la red de la casa (la app solo permite http a IP privadas/.local
+	     y exige https para cualquier dirección de internet). -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Para conectarse al servidor de tus cuentas que está en tu computadora, dentro de tu red wifi.</string>
 </dict>
 </plist>

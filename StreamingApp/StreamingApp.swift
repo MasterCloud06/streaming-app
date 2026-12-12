@@ -11,15 +11,31 @@ struct CuentasStreamingApp: App {
         }
     }()
 
+    @State private var sesion = Sesion()
+
     var body: some Scene {
         WindowGroup {
             RaizView()
+                .environment(sesion)
         }
         .modelContainer(contenedor)
     }
 }
 
+/// Elige entre los datos del iPhone (modo local, como siempre) y el backend.
 struct RaizView: View {
+    @AppStorage(Conexion.claveModo) private var modo = ModoApp.local.rawValue
+
+    var body: some View {
+        if modo == ModoApp.servidor.rawValue {
+            RaizServidorView()
+        } else {
+            RaizLocalView()
+        }
+    }
+}
+
+struct RaizLocalView: View {
     @Environment(\.modelContext) private var ctx
 
     var body: some View {

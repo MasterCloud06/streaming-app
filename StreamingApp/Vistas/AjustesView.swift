@@ -15,10 +15,21 @@ struct AjustesView: View {
     @State private var elegirRespaldo = false
     @State private var archivoRestaurar: URL?
     @State private var mensaje: String?
+    @AppStorage(Conexion.claveModo) private var modo = ModoApp.local.rawValue
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Button {
+                        modo = ModoApp.servidor.rawValue
+                    } label: {
+                        Label("Conectar con el servidor (panel web)", systemImage: "network")
+                    }
+                } footer: {
+                    Text("Muestra en el iPhone los mismos datos que el panel web. Tus datos guardados aquí no se borran.")
+                }
+
                 Section("Pasar datos") {
                     NavigationLink {
                         ImportarView()
