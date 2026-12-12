@@ -40,6 +40,39 @@ Cada cambio en `main` se compila solo en GitHub y se publica en [Releases](../..
 
 Abre `StreamingApp.xcodeproj` en Xcode 16+, elige tu Apple ID en *Signing & Capabilities*, conecta el iPhone y presiona ▶︎.
 
+## Conectar con el backend (mismos datos que el panel web)
+
+La app tiene dos modos. El de siempre guarda todo en el iPhone. El modo
+servidor muestra los datos del backend (Express + PostgreSQL), los mismos que
+ve el panel web.
+
+1. En la app: **Más › Conectar con el servidor (panel web)**.
+2. Escribe la dirección del backend. Mientras esté en tu laptop, usa la IP de
+   la laptop en tu wifi y el puerto, por ejemplo `192.168.1.10:3000`
+   (el iPhone y la laptop deben estar en la misma red). Cuando lo subas a la
+   nube, cambia la dirección por la nueva `https://…` en **Más › Cambiar
+   direcciones**.
+3. Entra con el mismo usuario y contraseña del panel.
+
+Pantallas propias: Inicio, Vencimientos (clientes y cuentas), Cuentas con sus
+perfiles, Clientes y Pagos. Desde ahí puedes cobrar una renovación, registrar
+el pago de una cuenta o un cierre de sesión, agregar o quitar dispositivos,
+ver la contraseña de una cuenta y abrir WhatsApp con el recordatorio.
+
+Todo lo demás del panel (finanzas, reportes, tarifas, cobranza, auditoría,
+importación) se abre dentro de la app en **Más › Panel web completo**. Para
+eso escribe la dirección del panel en **Más › Cambiar direcciones**. Si el
+panel está en tu laptop, ábrelo para la red desde la carpeta
+`streaming-frontend`:
+
+```
+VITE_API_URL=http://IP-DE-TU-LAPTOP:3000 npm run dev -- --host
+```
+
+La app solo permite `http://` dentro de tu red (IP privadas o nombres
+`.local`). Para cualquier dirección de internet exige `https://`. La sesión se
+guarda en el llavero del iPhone.
+
 ## Estructura
 
 ```
